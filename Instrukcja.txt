@@ -1,0 +1,98 @@
+Fallout 2 AI Packet Editor 1.2
+==============================
+
+Edytor pakietów AI z pliku data\ai.txt (Fallout 2, także mody i Fallout 2 CE).
+Opis formatu: https://fodev.net/files/fo2/ai_txt.html
+
+Uruchomienie
+------------
+AIPacketEditor.exe, potem Plik > Otwórz (Ctrl+O) i wskaż ai.txt, np.
+<folder gry>\data\data\ai.txt. Program pamięta ostatni plik w AIPacketEditor.ini.
+Można też podać ścieżkę w wierszu poleceń: AIPacketEditor.exe "D:\...\ai.txt".
+
+Lista pakietów (z lewej)
+------------------------
+- Kolumny: nazwa, numer pakietu (packet_num), liczba błędów i ostrzeżeń.
+- Kliknięcie nagłówka kolumny sortuje listę.
+- Filtr: część nazwy, numer pakietu albo klucz=wartość, np. attack_who=closest
+  albo body_type=Ghoul.
+- Pakiety zmienione w tej sesji mają niebieski kolor, pakiety z błędami czerwone tło.
+
+Zakładki
+--------
+Parametry AI         - wszystkie klucze pakietu z polskim opisem i listami dozwolonych
+                       wartości. Pole wyboru przy kluczu oznacza, że klucz jest w pakiecie;
+                       odznaczenie usuwa klucz. Wartości, których silnik nie rozpoznaje
+                       (no_pref, never, random), są oznaczone ostrzeżeniem.
+Komunikaty walki     - zakresy tekstów (atak, pudło, ucieczka, trafienia w części ciała)
+                       z podglądem tekstów z text\<język>\game\combatai.msg.
+Postacie z pakietem  - postacie z wypakowanych plików proto\critters\*.pro, które mają
+                       ustawiony numer bieżącego pakietu (z nazwą z pro_crit.msg).
+Tekst sekcji         - pakiet jako tekst do ręcznej edycji; "Zastosuj zmiany" wczytuje go.
+Sprawdzenie pliku    - błędy i ostrzeżenia całego pliku; dwuklik przenosi do pakietu.
+
+Menu Pakiet
+-----------
+Nowy (Ctrl+N), Duplikuj (Ctrl+D), Zmień nazwę (F2), Usuń (Ctrl+Delete albo Delete na liście).
+Nowy pakiet i duplikat dostają pierwszy wolny numer. Aby postać go używała, ten numer
+trzeba wpisać w polu AI packet jej pliku PRO.
+
+Stałe w aipacket.h
+------------------
+Pakiet > Dodaj do aipacket.h (Ctrl+H) dopisuje do scripts\headers\aipacket.h linię:
+    #define AI_NUKE_TEMPLE_MONK_GUARD               (191)
+- Numer to packet_num bieżącego pakietu, nazwę program proponuje z nazwy sekcji
+  (bez polskich znaków, wielkimi literami, z przedrostkiem AI_); można ją zmienić.
+- Linia trafia za ostatnią stałą AI_ (przed #endif), a liczba stoi w tej samej kolumnie
+  co w pozostałych liniach. Reszta pliku zostaje bez zmian.
+- Okno pokazuje podgląd linii, nie przepuszcza powtórzonej nazwy i ostrzega, gdy numer
+  ma już inną stałą.
+- Plik zapisuje się od razu; przed pierwszym dopisaniem w sesji powstaje kopia
+  aipacket.h.bak_RRRRMMDD_GGMMSS.
+- Po utworzeniu nowego pakietu albo duplikatu program pyta, czy dopisać stałą.
+- Plik program szuka w <data>\scripts\headers\aipacket.h; inny wskażesz w polu
+  "Plik aipacket.h" okna Plik > Ścieżki do plików gry. Nazwa stałej (albo "brak w aipacket.h") jest w nagłówku
+  pakietu, a pakiet bez stałej ma ostrzeżenie w zakładce Sprawdzenie pliku.
+
+Narzędzia
+---------
+Sprawdź plik (F5).
+Porównaj z innym ai.txt - lista różnic (np. mod kontra oryginał gry). Zaznaczone różnice
+można przejąć z drugiego pliku: wartość albo cały brakujący pakiet. Porównanie niczego nie usuwa.
+
+Zapis
+-----
+Zapis zachowuje układ pliku: kolejność pakietów i kluczy, końce linii, brak entera na końcu.
+Nowe klucze trafiają na miejsce alfabetyczne, jak w oryginale. Przed pierwszym zapisem
+w danej sesji program robi kopię: ai.txt.bak_RRRRMMDD_GGMMSS obok pliku.
+
+Ścieżki do plików gry
+---------------------
+Plik > Ścieżki do plików gry (Ctrl+P). Każde pole można zostawić puste: wtedy program
+wylicza ścieżkę sam, względem folderu z ai.txt (<data>\data\ai.txt):
+- Plik ai.txt (edytowany): plik pakietów, który program otwiera. Zmiana folderu data
+  przestawia go na <data>\data\ai.txt; po OK program otwiera wskazany plik.
+  Gdy ai.txt leży poza folderem data, okno i pasek stanu pokazują ostrzeżenie,
+  a przy starcie program proponuje otwarcie ai.txt z folderu data.
+- Folder data gry albo moda: domyślnie folder nad folderem z ai.txt. Gdy wskażesz folder
+  gry (np. D:\Fallout2), program sam przejdzie do jego podfolderu data.
+- Język tekstów: <data>\text\<język>\game z combatai.msg i pro_crit.msg
+  (domyślnie english, a gdy go brak, pierwszy znaleziony).
+- Folder AIBDYMSG.TXT i AIGENMSG.TXT: domyślnie folder z ai.txt
+  (gdy plików brak, program używa listy wbudowanej z Fallout 2).
+- Plik itempid.h: domyślnie <data>\scripts\headers\itempid.h.
+- Plik aipacket.h: domyślnie <data>\scripts\headers\aipacket.h.
+- Folder PRO postaci: domyślnie <data>\proto\critters.
+Pod każdym polem widać ścieżkę, której program użyje, i to, czy plik albo folder istnieje.
+Przycisk "Wszystko automatycznie" czyści pola.
+Ustawienia są zapamiętywane w AIPacketEditor.ini osobno dla każdego pliku ai.txt.
+Bez otwartego ai.txt zapisują się jako domyślne, a program proponuje otwarcie
+<data>\data\ai.txt z ustawionego folderu.
+
+Budowanie
+---------
+Build.ps1 kompiluje testy, uruchamia je na plikach ai.txt wymienionych w samples.local.txt
+albo podanych w -Samples (tylko odczyt, zapis na kopii w folderze temp), a potem buduje
+AIPacketEditor_<wersja>.exe i kopiuje go jako AIPacketEditor.exe. -SkipTests pomija testy.
+Wymaga tylko .NET Framework 4 (csc.exe z Windows).
+Strona programu: https://github.com/cubik2k/FO2-AIPacketEditor

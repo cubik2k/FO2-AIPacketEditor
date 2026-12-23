@@ -1,0 +1,12 @@
+# Built programs and packages
+*.exe
+/dist/
+
+# Local settings and test file list
+AIPacketEditor.ini
+samples.local.txt
+
+# Backups
+*.bak
+*.bak_*
+*.bak.*
