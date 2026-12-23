@@ -25,7 +25,7 @@ Nothing is installed; settings are kept in `AIPacketEditor.ini` next to the prog
   `called_freq` set to 0, empty or reversed message ranges, packets without a constant in `aipacket.h`.
 - **New, duplicate, rename and delete packets.** New packets get the first free number.
 - **`scripts\headers\aipacket.h`:** adds the constant of a packet, for example
-  `#define AI_NUKE_TEMPLE_MONK_GUARD               (191)`, aligned like the other lines.
+  `#define AI_GUARD               (191)`, aligned like the other lines.
 - **Compare with another `ai.txt`** (for example a mod against the original game) and take over chosen
   values or whole packets.
 - **Game file paths** can be set by hand for each `ai.txt`: data folder, text language, `AIBDYMSG.TXT` and
